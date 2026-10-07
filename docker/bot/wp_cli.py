@@ -35,6 +35,7 @@ def run(
         "-d", f"date.timezone={tz}",
         config.WP_CLI_PATH,
         *wp_args,
+        "--allow-root",
         "--skip-themes",  # speeds up WP-CLI boots significantly
         "--path=/var/www/html/public",
     ]

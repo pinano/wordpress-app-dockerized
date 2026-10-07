@@ -16,7 +16,7 @@ State machine:
 import logging
 import os
 import re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from telegram import (
@@ -217,6 +217,7 @@ async def handle_title(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
 
     try:
         post_date = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        post_date_gmt = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
         post_id = wp_cli.run(
             "post", "create",
             f"--post_title={title}",
@@ -224,6 +225,7 @@ async def handle_title(update: Update, context: ContextTypes.DEFAULT_TYPE) -> in
             f"--post_author={wp_user}",
             "--post_status=publish",
             f"--post_date={post_date}",
+            f"--post_date_gmt={post_date_gmt}",
             "--porcelain",
         )
     except Exception as exc:
