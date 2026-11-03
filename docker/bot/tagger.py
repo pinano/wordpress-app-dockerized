@@ -301,7 +301,7 @@ def get_tags_from_gemini(local_file_paths: list[str], post_title: str = "", post
     if not client:
         return []
 
-    model_name = config.GEMINI_MODEL or "gemini-2.5-flash"
+    model_name = config.GEMINI_MODEL or "gemini-3.5-flash-lite"
     parts = []
     uploaded_files = []
 
