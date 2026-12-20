@@ -280,6 +280,7 @@ services:
       USER_PASSWORD: ${SFTP_PASS}
       PASSWORD_ACCESS: "true"
       SUDO_ACCESS: "false"
+      LOG_STDOUT: "true" # sshd logs to docker logs -> central CrowdSec docker datasource
     volumes:
       - ./docroot:/config/upload
       - ./docker/scripts/init-sftp.sh:/custom-cont-init.d/init-sftp.sh:ro
