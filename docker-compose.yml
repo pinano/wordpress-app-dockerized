@@ -210,7 +210,7 @@ services:
 
   # --- MariaDB ---
   db:
-    image: mariadb:12.3.3
+    image: mariadb:12.3.4
     container_name: ${PROJECT_NAME}-db
     profiles: [ "db" ]
     command:
