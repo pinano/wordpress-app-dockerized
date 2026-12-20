@@ -25,6 +25,8 @@ Custom dockerized personal blog. WordPress serving content, with a Telegram bot 
 
 Optional services (`bot`, `cron`, `db`, `sftp`, `redis`) use **Docker Compose profiles**. They don't start automatically.
 
+> **SFTP conventions** (apply to any site adding one): the container name must contain `sftp` (central CrowdSec acquisition regexp `.*sftp.*`) and `LOG_STDOUT=true` must stay set — LSIO pipes sshd logs to an internal s6-log file by default, and without stdout the central CrowdSec sees an empty stream. Verify with `cscli metrics | grep sftp` (lines parsed ≈ lines read).
+
 ---
 
 ## ⚙️ How everything is managed
