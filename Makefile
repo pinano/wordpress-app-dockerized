@@ -321,6 +321,7 @@ help:
 	@printf "  $(CYAN)stop$(RESET)                Stop the stack and remove orphans\n"
 	@printf "  $(CYAN)restart$(RESET)             Restart the stack\n"
 	@printf "  $(CYAN)rebuild$(RESET)             Rebuild services from Dockerfile (usage: make rebuild [service])\n"
+	@printf "  $(CYAN)bot-build$(RESET)           Build the Telegram bot image with a versioned tag (persists BOT_TAG to .env)\n"
 	@printf "  $(CYAN)pull$(RESET)                Pull latest images\n"
 	@printf "  $(CYAN)clean$(RESET)               Clean up everything, removing volumes (requires confirmation)\n\n"
 	@printf "$(BOLD)Shell & Logs$(RESET)\n"
@@ -526,6 +527,16 @@ config:
 .PHONY: rebuild
 rebuild:
 	@. ./docker/scripts/set-env-vars.sh && docker compose build $(filter-out $@,$(MAKECMDGOALS))
+
+.PHONY: bot-build
+bot-build: ## Build the Telegram bot image with a versioned tag (v<VERSION>-<sha>) and persist BOT_TAG to .env
+	@TAG="$$(cat VERSION 2>/dev/null || date +%Y.%m.%d)"; \
+	SHA="$$(git rev-parse --short HEAD 2>/dev/null)"; \
+	if [ -n "$$SHA" ]; then TAG="v$$TAG-$$SHA"; else TAG="v$$TAG"; fi; \
+	echo "📌 Bot image tag: $$TAG — persisting BOT_TAG to .env"; \
+	if grep -q '^BOT_TAG=' .env 2>/dev/null; then sed -i "s|^BOT_TAG=.*|BOT_TAG=$$TAG|" .env; else printf '\n# Telegram bot image tag (managed by make bot-build)\nBOT_TAG=%s\n' "$$TAG" >> .env; fi; \
+	docker build -f docker/Dockerfile.bot -t "telegram-bot:$$TAG" .; \
+	echo "🤖 Recreate the bot with: docker compose --profile bot up -d"
 
 .PHONY: db
 db: _ensure_env

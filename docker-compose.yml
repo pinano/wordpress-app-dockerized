@@ -100,7 +100,7 @@ services:
 
   # --- Telegram Bot ---
   bot:
-    image: telegram-bot:v2026.11.03-169444c
+    image: telegram-bot:${BOT_TAG:-latest}
     container_name: ${PROJECT_NAME}-bot
     profiles: [ "bot" ]
     deploy:

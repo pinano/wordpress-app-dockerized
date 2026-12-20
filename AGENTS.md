@@ -106,6 +106,16 @@ GALLERY MODE: TITLE → CONTENT (optional, SKIP) → LOCATION_STATE → MEDIA (m
 - `BOT_ALLOWED_USERS` in `.env`: Comma-separated Telegram IDs. Only these users can use the bot.
 - `BOT_WP_USER_MAP`: `telegram_id:wp_user_id,...` mapping to assign correct authorship in WP.
 
+### Image Build & Versioning
+- The bot image is built locally from `docker/Dockerfile.bot` (context: repo root).
+  Never run `docker build` by hand: `make bot-build` tags the image
+  `v<VERSION>-<git-sha>` (same convention as the traefik stack), persists it to
+  `.env` as `BOT_TAG`, and the compose service resolves
+  `telegram-bot:${BOT_TAG:-latest}` from there.
+- Rollback = put the previous tag in `BOT_TAG` and
+  `docker compose --profile bot up -d`. The tag's git sha identifies the exact
+  source commit the image was built from.
+
 ---
 
 ## 📁 Relevant Structure
